@@ -1,12 +1,60 @@
+const I18N = {
+  en: {
+    pageTitle: 'Palworld Live Map', pageDescription: 'Self-hosted live map and movement history for Palworld dedicated servers',
+    brandSubtitle: 'Players · Bases · Assigned Pals', connecting: 'Connecting', connected: 'Live connection', disconnected: 'Disconnected',
+    playersOnlineSuffix: ' online', basesSuffix: ' bases', mapAria: 'Palworld map', mapAreaAria: 'Map area', layersAria: 'Map layers',
+    palpagos: 'Palpagos', worldTree: 'World Tree', palpagosAlt: 'Palpagos map', worldTreeAlt: 'World Tree map',
+    players: 'Players', bases: 'Bases', movementHistory: 'Movement', events: 'Events', fastTravel: 'Fast Travel', fitMap: 'Fit map',
+    timelineAria: 'Movement history timeline', selectDate: 'Select date', calendarAria: 'Select movement history date', previousMonth: 'Previous month', nextMonth: 'Next month',
+    sun: 'Sun', mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', hasMovement: 'Movement recorded', recordedAria: ', movement recorded',
+    historyTimeAria: 'Select history time', now: 'Now', historySliderAria: 'History time', playAria: 'Play movement history', speed: 'Speed', speedAria: 'Playback speed',
+    play: '▶ Play', pause: '❚❚ Pause', live: 'Live', paused: 'Paused', playing: '{speed}× playback', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
+    onlinePlayers: 'Online players', loadingPlayers: 'Loading players…', movementStats: 'Movement stats', loadingHistory: 'Loading history…', baseStatus: 'Base status', selectBase: 'Select a base to view assigned Pals.',
+    eventLogin: 'Joined', eventLogout: 'Left', eventLevel: 'Level up', eventDiscovery: 'First visit', eventTeleport: 'Fast travel',
+    coordinates: 'Coordinates', hourMinute: '{hours}h {minutes}m', minutes: '{minutes}m', noMovement: 'No movement has been recorded up to this time.',
+    focus: 'Focus', follow: 'Following', distance: 'Distance', trailTitle: '{name} movement history', noPlayers: 'No players are online.', noGuild: 'No guild',
+    hunger: 'Hunger {value}', active: 'Active', idle: 'Idle', noBases: 'No bases were found. Add data/bases.json to show them.', assignedPals: '{count} assigned', noAssignedPals: 'No Pals are assigned.',
+    followingToast: 'Following {name} · Drag the map to stop following.', noHistoryForDate: 'No history for {name} on the selected date yet.', followReleased: 'Player follow stopped.',
+    historicalPosition: 'Historical position', level: 'Lv.{level}'
+  },
+  ko: {
+    pageTitle: 'Palworld 실시간 지도', pageDescription: '팰월드 데디케이티드 서버용 실시간 지도와 이동 기록',
+    brandSubtitle: '플레이어 · 거점 · 배치 팰', connecting: '연결 중', connected: '실시간 연결', disconnected: '연결 끊김',
+    playersOnlineSuffix: '명 접속', basesSuffix: '개 거점', mapAria: 'Palworld 지도', mapAreaAria: '지도 지역', layersAria: '표시 항목',
+    palpagos: '팰파고스', worldTree: '세계수', palpagosAlt: '팰파고스 제도 지도', worldTreeAlt: '세계수 지도',
+    players: '플레이어', bases: '거점', movementHistory: '이동 기록', events: '이벤트', fastTravel: '빠른 이동', fitMap: '지도 맞춤',
+    timelineAria: '이동 기록 시간 조절', selectDate: '날짜 선택', calendarAria: '이동 기록 날짜 선택', previousMonth: '이전 달', nextMonth: '다음 달',
+    sun: '일', mon: '월', tue: '화', wed: '수', thu: '목', fri: '금', sat: '토', hasMovement: '이동 기록 있음', recordedAria: ', 이동 기록 있음',
+    historyTimeAria: '기록 시간 직접 선택', now: '현재', historySliderAria: '기록 시간', playAria: '이동 기록 재생', speed: '속도', speedAria: '재생 속도',
+    play: '▶ 재생', pause: '❚❚ 일시정지', live: '실시간', paused: '일시정지', playing: '{speed}× 재생', zoomIn: '확대', zoomOut: '축소',
+    onlinePlayers: '현재 접속자', loadingPlayers: '접속자를 불러오는 중입니다.', movementStats: '이동 통계', loadingHistory: '기록을 불러오는 중입니다.', baseStatus: '거점 현황', selectBase: '거점을 선택하면 배치 팰 상태가 표시됩니다.',
+    eventLogin: '접속', eventLogout: '접속 종료', eventLevel: '레벨 상승', eventDiscovery: '지역 최초 방문', eventTeleport: '순간 이동',
+    coordinates: '좌표', hourMinute: '{hours}시간 {minutes}분', minutes: '{minutes}분', noMovement: '선택한 시점까지의 이동 기록이 없습니다.',
+    focus: '집중', follow: '추적 중', distance: '이동 거리', trailTitle: '{name} 이동 기록', noPlayers: '현재 접속자가 없습니다.', noGuild: '길드 없음',
+    hunger: '포만도 {value}', active: '활동 중', idle: '대기 중', noBases: '거점 데이터가 없습니다. data/bases.json을 추가하세요.', assignedPals: '{count}마리 배치', noAssignedPals: '배치된 팰이 없습니다.',
+    followingToast: '{name} 추적 중 · 지도를 드래그하면 해제됩니다.', noHistoryForDate: '{name}의 선택한 날짜 기록이 아직 없습니다.', followReleased: '플레이어 추적을 해제했습니다.',
+    historicalPosition: '과거 위치', level: 'Lv.{level}'
+  }
+};
+
+let currentLanguage = localStorage.getItem('palworld-map-language') || (navigator.language.toLowerCase().startsWith('ko') ? 'ko' : 'en');
+if (!I18N[currentLanguage]) currentLanguage = 'en';
+
+function t(key, values = {}) {
+  let text = I18N[currentLanguage][key] ?? I18N.en[key] ?? key;
+  for (const [name, value] of Object.entries(values)) text = text.replaceAll(`{${name}}`, value);
+  return text;
+}
+
 const AREAS = {
   MainMap: {
     image: '/assets/palpagos.svg',
-    alt: '팰파고스 제도 지도',
+    altKey: 'palpagosAlt',
     minX: -1099400, maxX: 349400, minY: -724400, maxY: 724400
   },
   Tree: {
     image: '/assets/world-tree.svg',
-    alt: '세계수 지도',
+    altKey: 'worldTreeAlt',
     minX: 347351.5, maxX: 689148.5, minY: -818197, maxY: -476400
   }
 };
@@ -25,11 +73,11 @@ const state = {
 };
 
 const EVENT_TYPES = {
-  login: { icon: '🟢', label: '접속' },
-  logout: { icon: '🔴', label: '접속 종료' },
-  level: { icon: '🆙', label: '레벨 상승' },
-  discovery: { icon: '⭐', label: '지역 최초 방문' },
-  teleport: { icon: '⚡', label: '순간 이동' }
+  login: { icon: '🟢', labelKey: 'eventLogin' },
+  logout: { icon: '🔴', labelKey: 'eventLogout' },
+  level: { icon: '🆙', labelKey: 'eventLevel' },
+  discovery: { icon: '⭐', labelKey: 'eventDiscovery' },
+  teleport: { icon: '⚡', labelKey: 'eventTeleport' }
 };
 
 const PLAYER_COLORS = [
@@ -45,6 +93,24 @@ const stage = $('#mapStage');
 const markers = $('#markers');
 const trails = $('#trails');
 const toast = $('#toast');
+
+function locale() { return currentLanguage === 'ko' ? 'ko-KR' : 'en-US'; }
+
+function applyLanguage(rerender = true) {
+  document.documentElement.lang = currentLanguage;
+  document.title = t('pageTitle');
+  $('#pageDescription').content = t('pageDescription');
+  $$('[data-i18n]').forEach(element => { element.textContent = t(element.dataset.i18n); });
+  $$('[data-i18n-aria]').forEach(element => { element.setAttribute('aria-label', t(element.dataset.i18nAria)); });
+  $('#languageToggle').textContent = currentLanguage === 'en' ? '한국어' : 'English';
+  $('#languageToggle').setAttribute('aria-label', currentLanguage === 'en' ? '한국어로 전환' : 'Switch to English');
+  $('#mapImage').alt = t(AREAS[state.area].altKey);
+  if (rerender && state.data) {
+    $('#connection').textContent = t('connected');
+    $('#updatedAt').textContent = new Date().toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    updateHistoryControls(); renderPlayers(); renderBases(); renderTrails(); renderMarkers(); renderStats();
+  }
+}
 
 function mapArea(x, y) {
   if (x >= AREAS.Tree.minX && x <= AREAS.Tree.maxX && y >= AREAS.Tree.minY && y <= AREAS.Tree.maxY) return 'Tree';
@@ -98,7 +164,7 @@ function zoomAt(factor, clientX = viewport.getBoundingClientRect().left + viewpo
 function setArea(area) {
   state.area = area;
   $('#mapImage').src = AREAS[area].image;
-  $('#mapImage').alt = AREAS[area].alt;
+  $('#mapImage').alt = t(AREAS[area].altKey);
   $$('[data-area]').forEach(button => button.classList.toggle('active', button.dataset.area === area));
   resetView(); renderTrails(); renderMarkers(); renderStats();
 }
@@ -106,7 +172,7 @@ function setArea(area) {
 function marker(kind, item, index) {
   if (!state.filters[kind] || mapArea(item.x, item.y) !== state.area) return '';
   const position = percentPosition(item.x, item.y);
-  const icon = kind === 'fastTravel' || (kind === 'event' && item.type === 'teleport') ? '<img src="/assets/fast-travel.svg" alt="빠른 이동">' : kind === 'event' ? (EVENT_TYPES[item.type]?.icon || '•') : kind === 'player' ? '●' : '◆';
+  const icon = kind === 'fastTravel' || (kind === 'event' && item.type === 'teleport') ? `<img src="/assets/fast-travel.svg" alt="${escapeHtml(t('fastTravel'))}">` : kind === 'event' ? (EVENT_TYPES[item.type]?.icon || '•') : kind === 'player' ? '●' : '◆';
   const selected = (kind === 'base' && item.id === state.selectedBase) || (kind === 'player' && item.name === state.followedPlayerName) ? ' selected' : '';
   const historical = item.historical ? ' historical' : '';
   const subtype = kind === 'event' ? ` ${item.type}` : '';
@@ -137,16 +203,16 @@ function renderMarkers() {
     const item = kind === 'player' ? state.mapPlayers[index] : kind === 'event' ? state.mapEvents[index] : kind === 'fastTravel' ? state.data.fastTravelPoints[index] : state.data.bases[index];
     if (kind === 'base') { selectBase(item.id); }
     else if (kind === 'event') showToast(`${eventText(item)} · ${new Date(item.time).toLocaleTimeString('ko-KR')}`);
-    else if (kind === 'fastTravel') showToast(`${item.name} · 좌표 (${gameCoordinate(item.x, item.y)})`);
+    else if (kind === 'fastTravel') showToast(`${item.name} · ${t('coordinates')} (${gameCoordinate(item.x, item.y)})`);
     else focusPlayer(item);
   }));
   if (followedPlayer) focusActor(followedPlayer);
 }
 
 function eventText(event) {
-  const type = EVENT_TYPES[event.type] || { icon: '•', label: event.type };
+  const type = EVENT_TYPES[event.type] || { icon: '•', labelKey: event.type };
   const detail = event.type === 'level' ? ` · Lv.${event.level}` : event.type === 'discovery' ? ` · ${event.label}` : '';
-  return `${type.icon} ${event.name} · ${type.label}${detail}`;
+  return `${type.icon} ${event.name} · ${t(type.labelKey)}${detail}`;
 }
 
 function trailColor(id, name = '') {
@@ -217,7 +283,7 @@ function renderCalendar() {
   const today = dateValue(Date.now());
   const todayStart = new Date(`${today}T00:00:00`).getTime();
   const available = recordedDates();
-  $('#calendarMonth').textContent = `${year}년 ${month + 1}월`;
+  $('#calendarMonth').textContent = new Intl.DateTimeFormat(locale(), { year: 'numeric', month: 'long' }).format(first);
   $('#calendarNext').disabled = year > new Date().getFullYear() || (year === new Date().getFullYear() && month >= new Date().getMonth());
   $('#calendarDays').innerHTML = Array.from({ length: 42 }, (_, index) => {
     const day = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + index);
@@ -230,7 +296,7 @@ function renderCalendar() {
       value === state.historyDate ? 'selected' : ''
     ].filter(Boolean).join(' ');
     const disabled = day.getTime() > todayStart ? ' disabled' : '';
-    return `<button type="button" class="${classes}" data-calendar-date="${value}"${disabled} aria-label="${value}${available.has(value) ? ', 이동 기록 있음' : ''}">${day.getDate()}</button>`;
+    return `<button type="button" class="${classes}" data-calendar-date="${value}"${disabled} aria-label="${value}${available.has(value) ? t('recordedAria') : ''}">${day.getDate()}</button>`;
   }).join('');
   $$('[data-calendar-date]').forEach(button => button.addEventListener('click', () => {
     if (button.disabled) return;
@@ -267,8 +333,8 @@ function updateHistoryControls() {
   $('#calendarLabel').textContent = state.historyDate.split('-').join('. ');
   $('#historyTime').value = timeValue(state.historyCursor);
   $('#historySpeed').value = String(state.historySpeed);
-  $('#historyPlay').textContent = state.historyPlaying ? '❚❚ 일시정지' : '▶ 재생';
-  $('#historyStatus').textContent = state.historyLive ? '실시간 · 1×' : state.historyPlaying ? `${state.historySpeed}× 재생` : '일시정지';
+  $('#historyPlay').textContent = state.historyPlaying ? t('pause') : t('play');
+  $('#historyStatus').textContent = state.historyLive ? `${t('live')} · 1×` : state.historyPlaying ? t('playing', { speed: state.historySpeed }) : t('paused');
   if (state.calendarOpen) renderCalendar();
 }
 
@@ -350,7 +416,7 @@ function interpolateRoutePoint(previous, next, timestamp) {
 function durationText(milliseconds) {
   const minutes = Math.max(0, Math.round(milliseconds / 60_000));
   const hours = Math.floor(minutes / 60);
-  return hours ? `${hours}시간 ${minutes % 60}분` : `${minutes}분`;
+  return hours ? t('hourMinute', { hours, minutes: minutes % 60 }) : t('minutes', { minutes });
 }
 
 function distanceText(worldUnits) {
@@ -381,16 +447,16 @@ function renderStats() {
   $('#statsPeriod').textContent = state.historyDate;
   if (!stats.length) {
     root.className = 'history-stats empty-state';
-    root.textContent = '선택한 시점까지의 이동 기록이 없습니다.';
+    root.textContent = t('noMovement');
   } else {
     root.className = 'history-stats';
-    root.innerHTML = stats.map((item, index) => `<div class="history-stat"><button class="history-player-button" type="button" data-history-player="${index}" style="color:${trailColor(item.id, item.name)}" title="${escapeHtml(item.name)} 추적">${escapeHtml(item.name)} <small>◎ 집중</small></button><strong>${durationText(item.playTime)}</strong><span>이동 거리</span><span>${distanceText(item.distance)}</span></div>`).join('');
+    root.innerHTML = stats.map((item, index) => `<div class="history-stat"><button class="history-player-button" type="button" data-history-player="${index}" style="color:${trailColor(item.id, item.name)}" title="${escapeHtml(`${item.name} ${t('focus')}`)}">${escapeHtml(item.name)} <small>◎ ${t('focus')}</small></button><strong>${durationText(item.playTime)}</strong><span>${t('distance')}</span><span>${distanceText(item.distance)}</span></div>`).join('');
     $$('[data-history-player]').forEach(button => button.addEventListener('click', () => focusHistoricalPlayer(stats[Number(button.dataset.historyPlayer)])));
   }
   const recentEvents = (state.data.events || [])
     .filter(event => event.time >= start && event.time <= state.historyCursor)
     .slice(-6).reverse();
-  $('#eventList').innerHTML = recentEvents.map(event => `<div class="event-row"><span>${EVENT_TYPES[event.type]?.icon || '•'}</span><b>${escapeHtml(eventText(event).replace(/^\S+\s/, ''))}</b><time>${new Date(event.time).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}</time></div>`).join('');
+  $('#eventList').innerHTML = recentEvents.map(event => `<div class="event-row"><span>${EVENT_TYPES[event.type]?.icon || '•'}</span><b>${escapeHtml(eventText(event).replace(/^\S+\s/, ''))}</b><time>${new Date(event.time).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' })}</time></div>`).join('');
 }
 
 function smoothTrailPath(points) {
@@ -445,7 +511,7 @@ function renderTrails() {
       previous = point;
     }
     if (current.length > 1) segments.push(current);
-    return segments.map(points => `<path class="trail-line" stroke="${trailColor(trail.id, trail.name)}" d="${smoothTrailPath(points)}"><title>${escapeHtml(trail.name)} 이동 기록</title></path>`);
+    return segments.map(points => `<path class="trail-line" stroke="${trailColor(trail.id, trail.name)}" d="${smoothTrailPath(points)}"><title>${escapeHtml(t('trailTitle', { name: trail.name }))}</title></path>`);
   }).join('');
 }
 
@@ -463,38 +529,38 @@ function hpView(hp, maxHp) {
 
 function renderPlayers() {
   const root = $('#playerList');
-  if (!state.data.players.length) { root.className = 'player-list empty-state'; root.textContent = '현재 접속자가 없습니다.'; return; }
+  if (!state.data.players.length) { root.className = 'player-list empty-state'; root.textContent = t('noPlayers'); return; }
   root.className = 'player-list';
   root.innerHTML = state.data.players.map((player, index) => `<article class="player-row${player.name === state.followedPlayerName ? ' following' : ''}" data-player="${index}" style="--player-color:${playerColor(player)}">
     <div class="avatar">${escapeHtml(player.name.slice(0, 1).toUpperCase())}</div>
-    <div><div class="player-name">${escapeHtml(player.name)}</div><div class="player-meta">Lv.${player.level} · ${escapeHtml(player.guildName || '길드 없음')} · (${gameCoordinate(player.x, player.y)})</div></div>
+    <div><div class="player-name">${escapeHtml(player.name)}${player.name === state.followedPlayerName ? `<span class="follow-badge">${t('follow')}</span>` : ''}</div><div class="player-meta">${t('level', { level: player.level })} · ${escapeHtml(player.guildName || t('noGuild'))} · (${gameCoordinate(player.x, player.y)})</div></div>
     <div class="hp">${hpView(player.hp, player.maxHp)}</div>
   </article>`).join('');
   $$('[data-player]').forEach(row => row.addEventListener('click', () => focusPlayer(state.data.players[Number(row.dataset.player)])));
 }
 
 function statusText(pal) {
-  if (Number.isFinite(pal.hunger)) return `포만도 ${Math.round(pal.hunger)}`;
-  const action = pal.action || pal.aiAction || (pal.active ? '활동 중' : '대기 중');
+  if (Number.isFinite(pal.hunger)) return t('hunger', { value: Math.round(pal.hunger) });
+  const action = pal.action || pal.aiAction || (pal.active ? t('active') : t('idle'));
   return String(action).replace(/^EPalActionType::/, '').replaceAll('_', ' ');
 }
 
 function renderBases() {
   const tabs = $('#baseTabs');
   if (!state.data.bases.length) {
-    tabs.innerHTML = ''; $('#baseDetail').className = 'base-detail empty-state'; $('#baseDetail').textContent = 'REST API에서 거점을 찾지 못했습니다.'; return;
+    tabs.innerHTML = ''; $('#baseDetail').className = 'base-detail empty-state'; $('#baseDetail').textContent = t('noBases'); return;
   }
   if (!state.data.bases.some(base => base.id === state.selectedBase)) state.selectedBase = state.data.bases[0].id;
   tabs.innerHTML = state.data.bases.map(base => `<button data-base="${base.id}" class="${base.id === state.selectedBase ? 'active' : ''}">${escapeHtml(base.name)}</button>`).join('');
   $$('[data-base]').forEach(button => button.addEventListener('click', () => selectBase(button.dataset.base)));
   const base = state.data.bases.find(item => item.id === state.selectedBase);
   const detail = $('#baseDetail'); detail.className = 'base-detail';
-  detail.innerHTML = `<div class="base-summary"><span><b>${escapeHtml(base.guildName || base.name)}</b><br>좌표 (${gameCoordinate(base.x, base.y)})</span><span>${base.pals.length}마리 배치</span></div>
+  detail.innerHTML = `<div class="base-summary"><span><b>${escapeHtml(base.guildName || base.name)}</b><br>${t('coordinates')} (${gameCoordinate(base.x, base.y)})</span><span>${t('assignedPals', { count: base.pals.length })}</span></div>
     <div class="pal-grid">${base.pals.length ? base.pals.map(pal => {
       const ratio = Number.isFinite(pal.hp) && Number.isFinite(pal.maxHp) && pal.maxHp > 0 ? pal.hp / pal.maxHp : 1;
       const statusClass = ratio < .35 ? 'bad' : pal.active ? '' : 'idle';
       return `<div class="pal-card ${ratio < .35 ? 'warn' : ''}"><div class="pal-name">${escapeHtml(pal.name)} <small>Lv.${pal.level}</small></div><div class="pal-status"><i class="status-dot ${statusClass}"></i>${escapeHtml(statusText(pal))}</div></div>`;
-    }).join('') : '<div class="empty-state">배치된 팰이 없습니다.</div>'}</div>`;
+    }).join('') : `<div class="empty-state">${t('noAssignedPals')}</div>`}</div>`;
 }
 
 function selectBase(id) {
@@ -509,7 +575,7 @@ function focusPlayer(player) {
   if (area && area !== state.area) setArea(area);
   else focusActor(player);
   renderPlayers(); renderMarkers();
-  showToast(`${player.name} 추적 중 · 지도를 드래그하면 해제됩니다.`);
+  showToast(t('followingToast', { name: player.name }));
 }
 
 function focusHistoricalPlayer(player) {
@@ -519,7 +585,7 @@ function focusHistoricalPlayer(player) {
   const { start } = selectedDay();
   const points = (trail?.points || []).filter(point => point[0] >= start && point[0] <= state.historyCursor);
   const last = points.at(-1);
-  if (!last) { showToast(`${player.name}의 선택한 날짜 기록이 아직 없습니다.`); return; }
+  if (!last) { showToast(t('noHistoryForDate', { name: player.name })); return; }
   pauseHistory();
   state.historyLive = false;
   state.historyCursor = last[0];
@@ -533,7 +599,7 @@ function releasePlayerFollow(notify = false) {
   stage.classList.remove('smooth-follow');
   $$('.marker.player.selected').forEach(marker => marker.classList.remove('selected'));
   $$('.player-row.following').forEach(row => row.classList.remove('following'));
-  if (notify) showToast('플레이어 추적을 해제했습니다.');
+  if (notify) showToast(t('followReleased'));
 }
 
 function focusActor(actor) {
@@ -564,8 +630,8 @@ function render(data) {
   }
   $('#fps').textContent = Number.isFinite(data.fps) ? Math.round(data.fps) : '—';
   $('#playerCount').textContent = data.players.length; $('#baseCount').textContent = data.bases.length;
-  $('#connection').textContent = '실시간 연결'; $('.live-dot').className = 'live-dot online';
-  $('#updatedAt').textContent = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  $('#connection').textContent = t('connected'); $('.live-dot').className = 'live-dot online';
+  $('#updatedAt').textContent = new Date().toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   updateHistoryControls(); renderPlayers(); renderBases(); renderTrails(); renderMarkers(); renderStats();
 }
 
@@ -575,7 +641,7 @@ async function refresh() {
     if (!response.ok) throw new Error('snapshot unavailable');
     render(await response.json());
   } catch {
-    $('#connection').textContent = '연결 끊김'; $('.live-dot').className = 'live-dot offline';
+    $('#connection').textContent = t('disconnected'); $('.live-dot').className = 'live-dot offline';
   }
 }
 
@@ -624,6 +690,11 @@ $('#historySlider').addEventListener('pointerup', event => {
 $('#historySlider').addEventListener('pointercancel', () => { state.historyScrubbing = false; });
 $('#historyPlay').addEventListener('click', toggleHistoryPlayback);
 $('#historySpeed').addEventListener('change', event => { state.historySpeed = Number(event.target.value); updateHistoryControls(); });
+$('#languageToggle').addEventListener('click', () => {
+  currentLanguage = currentLanguage === 'en' ? 'ko' : 'en';
+  localStorage.setItem('palworld-map-language', currentLanguage);
+  applyLanguage();
+});
 $('#historyLive').addEventListener('click', () => {
   pauseHistory(); state.historyLive = true; state.historySpeed = 1; state.historyDate = dateValue(Date.now()); state.historyCursor = Date.now();
   state.calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
@@ -645,4 +716,4 @@ viewport.addEventListener('pointermove', event => {
 viewport.addEventListener('pointerup', () => { state.dragging = false; state.followReleasePending = false; viewport.classList.remove('dragging'); });
 window.addEventListener('resize', () => { resetView(); layoutStage(); });
 
-layoutStage(); refresh(); setInterval(refresh, 5_000);
+applyLanguage(false); layoutStage(); refresh(); setInterval(refresh, 5_000);
