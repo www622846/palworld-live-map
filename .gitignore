@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+node_modules/
+runtime/*
+!runtime/.gitkeep
+data/bases.json
+public/assets/palpagos.webp
+public/assets/world-tree.webp
+*.log
+.DS_Store

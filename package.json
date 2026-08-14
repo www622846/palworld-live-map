@@ -1,0 +1,17 @@
+{
+  "name": "palworld-live-map",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Self-hosted live map and movement history viewer for Palworld dedicated servers",
+  "scripts": {
+    "start": "node src/server.js",
+    "start:env": "node --env-file=.env src/server.js",
+    "demo": "DEMO_MODE=true node src/server.js",
+    "check": "node --check src/server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

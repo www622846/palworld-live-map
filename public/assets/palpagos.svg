@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <defs>
+    <radialGradient id="sea"><stop stop-color="#14372f"/><stop offset="1" stop-color="#07100e"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#sea)"/>
+  <path d="M230 735 180 590l90-80-15-145 120-150 150 55 120-70 155 120-25 155 80 110-130 135-145-25-115 100-110-65Z" fill="#315d4d" opacity=".72"/>
+  <path d="M230 735 180 590l90-80-15-145 120-150 150 55 120-70 155 120-25 155 80 110-130 135-145-25-115 100-110-65Z" fill="none" stroke="#66d6aa" stroke-width="5" opacity=".3" filter="url(#glow)"/>
+  <g fill="#d9f7eb" font-family="system-ui,sans-serif" text-anchor="middle">
+    <text x="500" y="475" font-size="40" font-weight="700">PALPAGOS MAP</text>
+    <text x="500" y="520" font-size="18" opacity=".7">Replace this placeholder with your own licensed map image</text>
+  </g>
+</svg>

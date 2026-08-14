@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <defs><radialGradient id="bg"><stop stop-color="#21483d"/><stop offset="1" stop-color="#07100e"/></radialGradient></defs>
+  <rect width="1000" height="1000" fill="url(#bg)"/>
+  <circle cx="500" cy="500" r="310" fill="none" stroke="#5ee7a2" stroke-width="7" opacity=".3"/>
+  <path d="M500 770V370M500 420 355 285M500 470 665 300M500 560 315 470M500 600 705 480" fill="none" stroke="#8be8ba" stroke-width="36" stroke-linecap="round" opacity=".65"/>
+  <text x="500" y="875" fill="#d9f7eb" font-family="system-ui,sans-serif" font-size="38" font-weight="700" text-anchor="middle">WORLD TREE MAP</text>
+</svg>

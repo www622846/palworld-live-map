@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Palworld 실시간 지도</title>
+  <meta name="description" content="Palworld 플레이어와 거점 팰을 확인하는 Mac 로컬 실시간 지도">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <div>
+        <h1>Palworld Live</h1>
+        <p>플레이어 · 거점 · 배치 팰</p>
+      </div>
+    </div>
+    <div class="server-strip">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span id="connection">연결 중</span>
+      <span class="metric"><b id="fps">—</b> FPS</span>
+      <span class="metric"><b id="playerCount">—</b>명 접속</span>
+      <span class="metric"><b id="baseCount">—</b>개 거점</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="map-card" aria-label="Palworld 지도">
+      <div class="map-toolbar">
+        <div class="segmented" role="group" aria-label="지도 지역">
+          <button class="active" data-area="MainMap">팰파고스</button>
+          <button data-area="Tree">세계수</button>
+        </div>
+        <div class="filters" role="group" aria-label="표시 항목">
+          <label><input type="checkbox" data-filter="player" checked> 플레이어</label>
+          <label><input type="checkbox" data-filter="base" checked> 거점</label>
+          <label><input type="checkbox" data-filter="trail" checked> 이동 기록</label>
+          <label><input type="checkbox" data-filter="event" checked> 이벤트</label>
+          <label><input type="checkbox" data-filter="fastTravel" checked> 빠른 이동</label>
+        </div>
+        <button id="resetView" class="quiet-button" type="button">지도 맞춤</button>
+      </div>
+
+      <div id="viewport" class="viewport">
+        <div id="mapStage" class="map-stage">
+          <img id="mapImage" src="/assets/palpagos.svg" alt="팰파고스 제도 지도" draggable="false">
+          <svg id="trails" class="trails" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="markers" class="markers" aria-live="polite"></div>
+        </div>
+        <div class="history-panel" aria-label="이동 기록 시간 조절">
+          <div class="history-row">
+            <div class="calendar-control">
+              <button id="calendarToggle" class="calendar-toggle" type="button" aria-haspopup="dialog" aria-expanded="false">
+                <span aria-hidden="true">▦</span><b id="calendarLabel">날짜 선택</b>
+              </button>
+              <input id="historyDate" type="hidden">
+              <div id="historyCalendar" class="history-calendar" role="dialog" aria-label="이동 기록 날짜 선택" hidden>
+                <div class="calendar-head">
+                  <button id="calendarPrev" type="button" aria-label="이전 달">‹</button>
+                  <strong id="calendarMonth"></strong>
+                  <button id="calendarNext" type="button" aria-label="다음 달">›</button>
+                </div>
+                <div class="calendar-weekdays" aria-hidden="true">
+                  <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+                </div>
+                <div id="calendarDays" class="calendar-days"></div>
+                <div class="calendar-key"><i></i> 이동 기록 있음</div>
+              </div>
+            </div>
+            <input id="historyTime" type="time" step="1" aria-label="기록 시간 직접 선택">
+            <button id="historyLive" type="button">현재</button>
+          </div>
+          <input id="historySlider" class="history-slider" type="range" aria-label="기록 시간" min="0" max="86399" step="1">
+          <div class="history-row history-playback">
+            <button id="historyPlay" type="button" aria-label="이동 기록 재생">▶ 재생</button>
+            <label>속도
+              <select id="historySpeed" aria-label="재생 속도">
+                <option value="1">1×</option>
+                <option value="60">60×</option>
+                <option value="300" selected>300×</option>
+                <option value="1200">1200×</option>
+              </select>
+            </label>
+            <span id="historyStatus">실시간</span>
+          </div>
+        </div>
+        <div class="map-legend" aria-hidden="true">
+          <span><i class="legend-player"></i>플레이어</span>
+          <span><i class="legend-base"></i>거점</span>
+        </div>
+        <div class="zoom-controls">
+          <button id="zoomIn" aria-label="확대">＋</button>
+          <button id="zoomOut" aria-label="축소">−</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="panel-section">
+        <div class="section-title">
+          <div><span class="eyebrow">ONLINE</span><h2>현재 접속자</h2></div>
+          <span id="updatedAt" class="updated">—</span>
+        </div>
+        <div id="playerList" class="player-list empty-state">접속자를 불러오는 중입니다.</div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-title">
+          <div><span class="eyebrow">HISTORY</span><h2>이동 통계</h2></div>
+          <span id="statsPeriod" class="updated">—</span>
+        </div>
+        <div id="historyStats" class="history-stats empty-state">기록을 불러오는 중입니다.</div>
+        <div id="eventList" class="event-list"></div>
+      </section>
+
+      <section class="panel-section base-section">
+        <div class="section-title">
+          <div><span class="eyebrow">BASES</span><h2>거점 현황</h2></div>
+        </div>
+        <div id="baseTabs" class="base-tabs"></div>
+        <div id="baseDetail" class="base-detail empty-state">거점을 선택하면 배치 팰 상태가 표시됩니다.</div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

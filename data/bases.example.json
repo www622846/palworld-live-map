@@ -1,0 +1,11 @@
+[
+  {
+    "id": "example-base",
+    "name": "Example Base",
+    "guildName": "Example Guild",
+    "x": -320000,
+    "y": 210000,
+    "z": 0,
+    "pals": []
+  }
+]
