@@ -47,6 +47,8 @@ h1, h2, p { margin: 0; }
 h1 { font-size: 17px; letter-spacing: -.02em; }
 .brand p { color: var(--muted); font-size: 11px; margin-top: 3px; }
 .server-strip { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 12px; }
+.language-toggle { min-height: 28px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 7px; color: var(--text); background: rgba(14, 28, 24, .96); cursor: pointer; font-size: 10px; font-weight: 800; }
+.language-toggle:hover { border-color: rgba(88, 227, 162, .45); color: var(--mint); }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 15px currentColor; }
 .live-dot.online { background: var(--mint); }
 .live-dot.offline { background: var(--danger); }
@@ -149,7 +151,7 @@ h2 { font-size: 16px; letter-spacing: -.02em; }
 .player-list { display: grid; gap: 8px; }
 .player-row { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel-soft); cursor: pointer; }
 .player-row.following { border-color: var(--player-color, var(--cyan)); box-shadow: inset 3px 0 0 var(--player-color, var(--cyan)); }
-.player-row.following .player-name::after { content: "추적 중"; display: inline-block; margin-left: 7px; padding: 2px 5px; border-radius: 99px; color: #06232a; background: var(--player-color, var(--cyan)); font-size: 8px; vertical-align: 1px; }
+.follow-badge { display: inline-block; margin-left: 7px; padding: 2px 5px; border-radius: 99px; color: #06232a; background: var(--player-color, var(--cyan)); font-size: 8px; vertical-align: 1px; }
 .avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; color: #06232a; background: var(--player-color, var(--cyan)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); font-size: 12px; font-weight: 900; }
 .player-name { font-size: 13px; font-weight: 700; }.player-meta { color: var(--muted); font-size: 10px; margin-top: 3px; }
 .history-stats { display: grid; gap: 7px; }

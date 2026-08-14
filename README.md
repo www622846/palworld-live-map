@@ -8,6 +8,7 @@ Discord, server start/stop commands, update automation, and AI integrations are 
 ## Features
 
 - Live player positions and per-player colors
+- English and Korean UI with automatic browser-language detection
 - Smooth player follow mode
 - Movement trails with curved Bézier rendering
 - Date calendar, time slider, playback, and playback speed controls
